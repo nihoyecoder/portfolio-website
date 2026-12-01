@@ -10,8 +10,10 @@ const [current] = experience;
 
 export const profile = {
   role: "AI Product Designer",
+  // What Manoj delivers, not the tools (those are in Journey): the domains
+  // come from the case studies, the rest from the Journey intro.
   statement:
-    "I design 0→1 products and build design systems in Figma. I use ChatGPT to explore user flows and edge cases, then prototype interactions with Claude Code and Figma MCP.",
+    "I design 0→1 products for healthcare, AI and mobility — from ambiguous requirements to production-ready interfaces, prototyped in code.",
   current: {
     title: current.role,
     company: current.company,

@@ -29,27 +29,8 @@ export default function CaseStudyMotion({ children, ...props }) {
       const mm = gsap.matchMedia();
 
       mm.add(media.motion, () => {
-        // Intro: title rises, details follow, the hero visual opens.
-        gsap
-          .timeline({ defaults: { ease: "power3.out" } })
-          .fromTo(
-            q("[data-intro-title]"),
-            { y: 16, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.4 },
-            0,
-          )
-          .fromTo(
-            q("[data-intro]:not([data-intro-title]):not([data-intro-media])"),
-            { y: 12, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.4, stagger: 0.03 },
-            0.08,
-          )
-          .fromTo(
-            q("[data-intro-media]"),
-            { clipPath: "inset(6% 4% 0% 4% round 18px)", autoAlpha: 0 },
-            { clipPath: CLIP_OPEN, autoAlpha: 1, duration: 0.4, clearProps: "clipPath" },
-            0.15,
-          );
+        // (The overview's intro is CSS, in CaseStudy.module.css, so it plays
+        // before this script runs.)
 
         // Parallax: an image in a [data-parallax] frame drifts a little
         // inside it as it passes; the slight overscale keeps edges covered.

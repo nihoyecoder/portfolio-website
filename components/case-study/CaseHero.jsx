@@ -14,19 +14,17 @@ import styles from "./CaseStudy.module.css";
 // Overview: title and category beside a short summary (and optional
 // subheadline) and the project facts, then one large visual. `study.title`
 // overrides the project title on this page only. `data-intro` marks what the
-// intro animates.
+// intro animates (in CSS, CaseStudy.module.css), staggered by --intro-i.
+const order = (i) => ({ "--intro-i": i });
+
 export default function CaseHero({ project, study }) {
   const lead = project.visuals[0];
   const hero = study.hero ?? { ...lead, ...visualSize, label: `${project.title} · ${lead.label}` };
 
   return (
     <header id="overview" data-nav-group="overview" className={styles.hero}>
-      <noscript>
-        <style>{"[data-intro]{visibility:visible!important;animation:none!important}"}</style>
-      </noscript>
-
       <div className={styles.container}>
-        <Link href="/#work" data-intro className={`${styles.back} ${styles.label}`}>
+        <Link href="/#work" data-intro style={order(0)} className={`${styles.back} ${styles.label}`}>
           <span aria-hidden="true" className="flex">
             <ArrowIcon direction="left" />
           </span>
@@ -42,11 +40,11 @@ export default function CaseHero({ project, study }) {
                 </span>
               </span>
             </h1>
-            <p data-intro className={`${styles.label} ${styles.heroCategory}`}>
+            <p data-intro style={order(1)} className={`${styles.label} ${styles.heroCategory}`}>
               {study.category ?? project.subtitle}
             </p>
             {study.context && (
-              <div className={styles.heroTags}>
+              <div className={styles.heroTags} style={order(2)}>
                 {study.context.zeroToOne && <ZeroToOneTag />}
                 <StatusBadge status={project.status} />
               </div>
@@ -54,11 +52,11 @@ export default function CaseHero({ project, study }) {
           </div>
 
           <div className={styles.main}>
-            <p data-intro className={styles.heroSummary}>
+            <p data-intro style={order(3)} className={styles.heroSummary}>
               {copy(study.summary ?? project.description)}
             </p>
             {study.subheadline && (
-              <p data-intro className={`${styles.body} ${styles.heroSub}`}>
+              <p data-intro style={order(4)} className={`${styles.body} ${styles.heroSub}`}>
                 {copy(study.subheadline)}
               </p>
             )}
@@ -107,7 +105,7 @@ export default function CaseHero({ project, study }) {
 // the optional note sits beside it.
 function HeroLink({ link }) {
   return (
-    <div data-intro className={styles.heroAction}>
+    <div data-intro style={order(5)} className={styles.heroAction}>
       <a href={link.href} target="_blank" rel="noopener noreferrer" className={`group ${styles.heroButton}`}>
         <RollingText>{link.label}</RollingText>
         <span aria-hidden="true" className={styles.heroButtonIcon}>

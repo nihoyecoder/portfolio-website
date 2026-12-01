@@ -52,19 +52,20 @@
 }
 
 /*
-  Home page: the nav items wait, hidden, for the hero's entrance timeline
-  (HeroMotion), like the hero itself — with the same delayed fallback in case
-  JS never runs. Hero.jsx's <noscript> reveals them without JS.
+  Home page: the nav items drop in with the hero's entrance, staggered by --i
+  (Header.jsx). CSS, so they show from the first paint without waiting for
+  JavaScript (see Hero.module.css). Reduced motion shows them at once.
 */
 @media (prefers-reduced-motion: no-preference) {
   .header[data-intro] [data-anim="nav"] {
-    visibility: hidden;
-    animation: reveal-fallback 0s 3.5s forwards;
+    animation: nav-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 0.05s);
   }
 }
 
-@keyframes reveal-fallback {
-  to {
-    visibility: visible;
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
   }
 }

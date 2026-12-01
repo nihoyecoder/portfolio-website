@@ -1,5 +1,5 @@
 import Contribution from "./Contribution";
-import { copy, paragraphs } from "./CaseText";
+import { copy, pad, paragraphs } from "./CaseText";
 import styles from "./CaseStudy.module.css";
 
 // The case study in one card, right under the hero, for a reader with 30
@@ -12,6 +12,12 @@ export default function TLDR({ project, study }) {
   const problem = tldr.problem ?? study.challenge?.statement;
   const decisions = tldr.decisions ?? (study.decisions ?? []).slice(0, 3).map((decision) => decision.title);
   const result = tldr.result ?? [project.status, project.outcome].filter(Boolean);
+  // A key decision links to its section when it's one of the study's
+  // decisions (matched by title, since `tldr` can pick any three).
+  const anchorFor = (title) => {
+    const i = (study.decisions ?? []).findIndex((decision) => decision.title === title);
+    return i < 0 ? null : `#decision-${pad(i + 1)}`;
+  };
 
   const rows = [["Problem", problem]].filter(([, value]) => value);
 
@@ -33,9 +39,20 @@ export default function TLDR({ project, study }) {
                   <dt className={styles.label}>{decisions.length === 3 ? "3 key decisions" : "Key decisions"}</dt>
                   <dd>
                     <ol className={styles.tldrDecisions}>
-                      {decisions.map((title) => (
-                        <li key={title}>{copy(title)}</li>
-                      ))}
+                      {decisions.map((title) => {
+                        const href = anchorFor(title);
+                        return (
+                          <li key={title}>
+                            {href ? (
+                              <a href={href} className={styles.tldrLink}>
+                                {copy(title)}
+                              </a>
+                            ) : (
+                              copy(title)
+                            )}
+                          </li>
+                        );
+                      })}
                     </ol>
                   </dd>
                 </div>

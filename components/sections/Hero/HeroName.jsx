@@ -16,8 +16,13 @@
 // the layout doesn't change).
 const BAND = "-mx-[0.03em] -mb-[0.22em] block overflow-hidden px-[0.03em] pt-[0.06em] pb-[0.24em]";
 
+// Each letter's place in the whole name (--i), which staggers the intro
+// (Hero.module.css): MANOJ 0–4, RAWAT 5–9, wherever RAWAT is rendered.
+const offsets = (words) => words.map((_, w) => words.slice(0, w).join("").length);
+
 export default function HeroName({ name }) {
   const words = name.toUpperCase().split(" ");
+  const start = offsets(words);
 
   return (
     <h1 className="relative z-0 font-display text-accent font-medium leading-[0.8] tracking-[-0.055em] text-[calc(100cqw/3.74)] md:flex md:justify-between md:text-[calc(100cqw/7.4)] lg:text-[7.8cqw]">
@@ -32,7 +37,7 @@ export default function HeroName({ name }) {
           className={`${BAND} ${w === words.length - 1 ? "lg:hidden" : "lg:pl-(--lead)"}`}
         >
           {[...word].map((char, i) => (
-            <span key={i} data-anim="char" className="inline-block">
+            <span key={i} data-anim="char" className="inline-block" style={{ "--i": start[w] + i }}>
               {char}
             </span>
           ))}
@@ -46,7 +51,9 @@ export default function HeroName({ name }) {
 // Hero above the role).
 // Decorative; HeroName already names the page.
 export function HeroNameTail({ name }) {
-  const word = name.toUpperCase().split(" ").pop();
+  const words = name.toUpperCase().split(" ");
+  const word = words.at(-1);
+  const start = offsets(words).at(-1);
   return (
     <span
       aria-hidden="true"
@@ -54,7 +61,7 @@ export function HeroNameTail({ name }) {
       className={`-mx-[0.03em] -mb-[0.22em] hidden overflow-hidden whitespace-nowrap px-[0.03em] pt-[0.06em] pb-[0.24em] font-display font-medium leading-[0.8] tracking-[-0.055em] text-accent lg:ml-[0.5cqw] lg:block lg:text-[7.8cqw]`}
     >
       {[...word].map((char, i) => (
-        <span key={i} data-anim="char" className="inline-block">
+        <span key={i} data-anim="char" className="inline-block" style={{ "--i": start + i }}>
           {char}
         </span>
       ))}

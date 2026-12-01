@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { coverExit, ease, gsap, media, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { coverExit, gsap, media, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 // Owns all hero motion; the markup it animates is rendered by Hero.jsx
 // (a Server Component) and marked with data-anim / data-portrait-* hooks.
@@ -46,36 +46,14 @@ export default function HeroMotion({ children, ...props }) {
         };
       });
 
+      // The entrance is CSS (Hero.module.css), so it starts before this
+      // script runs. The portrait drifts with the cursor once its settle has
+      // finished (straight away if it already has, e.g. on a slow phone).
       mm.add(media.motion, () => {
-        // The portrait starts drifting with the cursor once the intro is done.
-        const tl = gsap.timeline({
-          defaults: { ease: ease.out },
-          onComplete: () => {
-            introDone = true;
-          },
-        });
-
-        // The header lives outside the hero (it's fixed); its items still enter with it.
-        // (Queried on the document: selector text here is scoped to the hero.)
-        tl.from(document.querySelectorAll('[data-site-header] [data-anim="nav"]'), { y: -10, autoAlpha: 0, duration: 0.7, stagger: 0.05 }, 0)
-          .from(q('[data-anim="meta"]'), { y: -8, autoAlpha: 0, duration: 0.7, stagger: 0.06 }, 0.1)
-          .from(q('[data-anim="char"]'), { yPercent: 140, duration: 1.1, stagger: 0.03 }, 0.05)
-          .fromTo(
-            q('[data-anim="portrait-clip"]'),
-            { clipPath: "inset(100% 0% 0% 0%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.15, ease: ease.inOut },
-            0.2,
-          )
-          // A gentle settle: the cut-out's shoulders reach its edges, so a
-          // bigger zoom would cut them off against the reveal's box.
-          .from(q('[data-anim="portrait-img"]'), { scale: 1.03, yPercent: 6, duration: 1.5 }, 0.2)
-          .from(q('[data-anim="line"]'), { yPercent: 105, duration: 0.9, stagger: 0.06 }, 0.6)
-          .from(q('[data-anim="copy"]'), { y: 12, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.85);
-
-        // Start states are applied above; now it's safe to show the hero, and
-        // to lift the header's wait (Header.module.css) so its items fade in.
-        gsap.set(root, { visibility: "visible" });
-        document.querySelector("[data-site-header]")?.removeAttribute("data-intro");
+        const [portrait] = q('[data-anim="portrait-img"]');
+        const running = portrait?.getAnimations?.() ?? [];
+        if (!running.length) introDone = true;
+        else Promise.allSettled(running.map((animation) => animation.finished)).then(() => (introDone = true));
       });
 
       mm.add(media.pointer, () => {

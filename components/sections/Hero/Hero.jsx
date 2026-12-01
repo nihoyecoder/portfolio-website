@@ -16,13 +16,14 @@ const PORTRAIT = { src: "/images/about/manoj-hero-cutout.webp", width: 1122, hei
 // Full-strength text: it sits on the rose gradient.
 const meta = "text-[11px] uppercase tracking-[0.08em] text-foreground";
 
-// Wraps text in a clipping mask so the timeline can raise it into view.
-function MaskLine({ children, className = "" }) {
+// Wraps text in a clipping mask so the intro can raise it into view; `index`
+// staggers the lines (Hero.module.css).
+function MaskLine({ children, index = 0, className = "" }) {
   return (
     // Padding (cancelled by the margin) gives descenders like g and y room
     // inside the clip without moving anything.
     <span className="-mb-[0.2em] block overflow-hidden pb-[0.2em]">
-      <span data-anim="line" className={`block ${className}`}>
+      <span data-anim="line" className={`block ${className}`} style={{ "--i": index }}>
         {children}
       </span>
     </span>
@@ -39,10 +40,6 @@ export default function Hero() {
       aria-label="Introduction"
       className={`${styles.root} relative flex min-h-svh flex-col overflow-x-clip px-(--gutter) pt-5 pb-6 [--gutter:1.25rem] md:pt-6 md:[--gutter:2rem] xl:[--gutter:2.5rem]`}
     >
-      <noscript>
-        <style>{"[data-hero],[data-site-header] [data-anim]{visibility:visible!important}"}</style>
-      </noscript>
-
       {/* Background: a grid the cursor reveals (desktop pointer only) */}
       <CursorGrid />
 
@@ -80,7 +77,7 @@ export default function Hero() {
                   <MaskLine>{profile.role}</MaskLine>
                 </p>
                 <p className={`mt-2.5 ${meta}`}>
-                  <MaskLine>
+                  <MaskLine index={1}>
                     <span className="opacity-70">Currently</span> {profile.current.title} at{" "}
                     <span className="whitespace-nowrap">{profile.current.company}</span>
                   </MaskLine>

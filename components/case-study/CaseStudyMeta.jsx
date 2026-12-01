@@ -30,8 +30,9 @@ export default function CaseStudyMeta({ context, meta }) {
 
   return (
     <dl className={styles.meta}>
-      {items.map(({ label, value, wide }) => (
-        <div key={label} data-intro className={wide ? styles.metaWide : undefined}>
+      {items.map(({ label, value, wide }, i) => (
+        // Enters after the hero's text (--intro-i continues from CaseHero).
+        <div key={label} data-intro style={{ "--intro-i": 6 + i }} className={wide ? styles.metaWide : undefined}>
           <dt className={styles.label}>{label}</dt>
           <dd className={styles.metaValue}>
             {wide && Array.isArray(value) ? (

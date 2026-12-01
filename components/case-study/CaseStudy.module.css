@@ -1560,8 +1560,13 @@
 /* -------------------------------------------------------- Decisions */
 
 /* Generous space between decisions; little inside each copy block */
+/* Tighter than a section break: decisions follow on from one another */
 .decision {
-  padding-top: clamp(4.5rem, 9vw, 7.5rem);
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.decision .figure {
+  margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 
 .decisionHead {
@@ -2603,18 +2608,50 @@
 
 /* ------------------------------------------------------------ Intro */
 
-/* Hidden until the intro starts, so the first paint never shows content
-   about to move. Reduced motion skips this; a fallback reveals it anyway. */
+/*
+  The overview's entrance, in CSS so it plays from the first paint without
+  waiting for JavaScript: the title rises, the details follow (staggered by
+  --intro-i, set in CaseHero and CaseStudyMeta), and the hero visual opens.
+  Each starts in its first keyframe and settles into its own styles.
+  Reduced motion shows everything at once.
+*/
 @media (prefers-reduced-motion: no-preference) {
   .article [data-intro] {
-    visibility: hidden;
-    animation: introFallback 0s 2.5s forwards;
+    animation: intro-rise 0.4s cubic-bezier(0.25, 1, 0.5, 1) backwards;
+    animation-delay: calc(0.08s + var(--intro-i, 0) * 0.03s);
+  }
+
+  .article [data-intro-title] {
+    animation-name: intro-title;
+    animation-delay: 0s;
+  }
+
+  .article [data-intro-media] {
+    animation: intro-media 0.4s cubic-bezier(0.25, 1, 0.5, 1) 0.15s backwards;
   }
 }
 
-@keyframes introFallback {
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes intro-title {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes intro-media {
+  from {
+    opacity: 0;
+    clip-path: inset(6% 4% 0% 4% round 18px);
+  }
   to {
-    visibility: visible;
+    clip-path: inset(0% 0% 0% 0% round 18px);
   }
 }
 
@@ -2693,6 +2730,20 @@
 .tldrDecisions li::marker {
   color: var(--p-accent);
   font-size: 12px;
+}
+
+/* A key decision is a jump link to its section: plain text with a quiet
+   underline that firms up on hover */
+.tldrLink {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.tldrLink:hover {
+  text-decoration-color: currentColor;
 }
 
 @media (min-width: 768px) {

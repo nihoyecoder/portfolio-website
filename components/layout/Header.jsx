@@ -11,9 +11,10 @@ import ArrowIcon from "@/components/ui/ArrowIcon";
 const ROW = "h-5 md:h-[42px]";
 
 // Editorial header, fixed to the top (HeaderShell hides it while scrolling
-// down). On the home page (`intro`) the hero timeline staggers its
-// `data-anim` items in.
+// down). On the home page (`intro`) its `data-anim` items enter with the
+// hero, staggered by --i (Header.module.css).
 export default function Header({ intro = false }) {
+  const linkCount = navLinks.length + profileLinks.length;
   return (
     <HeaderShell intro={intro}>
       <nav aria-label="Primary" className={`grid grid-cols-2 items-center gap-x-6 text-sm md:grid-cols-[1fr_auto_1fr] ${ROW}`}>
@@ -35,8 +36,8 @@ export default function Header({ intro = false }) {
         </Link>
 
         <ul className="hidden justify-center gap-5 md:flex lg:gap-8">
-          {navLinks.map((link) => (
-            <li key={link.href} data-anim="nav">
+          {navLinks.map((link, i) => (
+            <li key={link.href} data-anim="nav" style={{ "--i": i + 1 }}>
               {/* Plain anchors to home-page sections, like "Let's talk" below */}
               <a href={link.href} className="group">
                 <RollingText>{link.label}</RollingText>
@@ -44,8 +45,8 @@ export default function Header({ intro = false }) {
             </li>
           ))}
           {/* Résumé and LinkedIn open in a new tab. */}
-          {profileLinks.map((link) => (
-            <li key={link.label} data-anim="nav">
+          {profileLinks.map((link, i) => (
+            <li key={link.label} data-anim="nav" style={{ "--i": navLinks.length + i + 1 }}>
               <a href={link.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1">
                 <RollingText>{link.label}</RollingText>
                 <span
@@ -66,6 +67,7 @@ export default function Header({ intro = false }) {
         <a
           href={contactLink.href}
           data-anim="nav"
+          style={{ "--i": linkCount + 1 }}
           className="group hidden items-center gap-2 justify-self-end rounded-[3px] border border-accent-strong bg-accent-strong px-4 py-2.5 text-white transition-colors duration-500 hover:bg-transparent hover:text-accent-strong md:inline-flex"
         >
           <RollingText>{contactLink.label}</RollingText>

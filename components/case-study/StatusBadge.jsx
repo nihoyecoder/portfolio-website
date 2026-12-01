@@ -1,8 +1,9 @@
 import styles from "./CaseStudy.module.css";
 
-// Where the product is: Live, Pilot or Concept (projects.js → status), next
-// to the 0→1 tag. Nothing shows until a status is set.
-const TONES = { live: "live", pilot: "pilot", concept: "concept" };
+// Where the product is: Live, Beta, Pilot or Concept (projects.js → status),
+// next to the 0→1 tag. Nothing shows until a status is set. A beta, like a
+// pilot, is out with real users but not finished, so it shares the amber dot.
+const TONES = { live: "live", beta: "pilot", pilot: "pilot", concept: "concept" };
 
 export default function StatusBadge({ status }) {
   if (!status) return null;
